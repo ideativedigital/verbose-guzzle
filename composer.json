@@ -1,7 +1,8 @@
 {
   "name": "ideative/verbose-guzzle",
   "type": "typo3-cms-extension",
-  "description": "Make Guzzle exceptions more versbose, within a TYPO3 CMS context.",
+  "version": "2.0.0",
+  "description": "Make Guzzle exceptions more verbose, within a TYPO3 CMS context.",
   "license": [
     "GPL-2.0+"
   ],
@@ -17,12 +18,34 @@
       "Ideative\\VerboseGuzzle\\": "Classes/"
     }
   },
+  "autoload-dev": {
+    "psr-4": {
+      "Ideative\\VerboseGuzzle\\Tests\\": "Tests/"
+    }
+  },
   "require": {
-    "typo3/cms-core": "^12.4 || ^13.4"
+    "php": "^8.2",
+    "typo3/cms-core": "^14.3"
+  },
+  "require-dev": {
+    "typo3/testing-framework": "^9.7"
+  },
+  "config": {
+    "allow-plugins": {
+      "typo3/class-alias-loader": true,
+      "typo3/cms-composer-installers": true
+    },
+    "bin-dir": ".Build/bin",
+    "vendor-dir": ".Build/vendor"
   },
   "extra": {
     "typo3/cms": {
-      "extension-key": "verbose_guzzle"
+      "extension-key": "verbose_guzzle",
+      "version": "2.0.0",
+      "web-dir": ".Build/Web",
+      "Package": {
+        "providesPackages": {}
+      }
     }
   }
 }
